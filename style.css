@@ -1,3 +1,14 @@
+/* Day 6 — Scientific Calculator — "Midnight gold glass" (DRAFT, NOT pushed)
+   Prepared 2026-11-23 for the 2026-11-24 14:30 PKT streak run.
+   Apply by replacing ~/workspace/calculator/style.css with this file,
+   then push via the token helper as the cron definition instructs.
+   Only style.css changes; index.html / script.js untouched, so all
+   functionality stays the same. Same selectors as the current live
+   style.css (light mint frost, Day 3).
+   Distinct from Day 3 on this project (light mint frost) and from
+   Day 1 sunset, Day 2 emerald aurora, Day 4 ocean sapphire and
+   Day 5 ruby crimson. No dark/gold theme has shipped yet. */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,10 +17,10 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #d1fae5, #a7f3d0 35%, #bae6fd 75%, #e0e7ff);
+  background: linear-gradient(135deg, #0c0a09, #1c1917 30%, #451a03 65%, #0f0a02);
   background-size: 200% 200%;
-  animation: bgShift 14s ease-in-out infinite alternate;
-  color: #0f172a;
+  animation: goldShift 14s ease-in-out infinite alternate;
+  color: #fef3c7;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -17,7 +28,7 @@ body {
   padding: 16px;
 }
 
-@keyframes bgShift {
+@keyframes goldShift {
   from { background-position: 0% 0%; }
   to { background-position: 100% 100%; }
 }
@@ -25,13 +36,13 @@ body {
 .calculator {
   width: 100%;
   max-width: 400px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(28, 25, 23, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(251, 191, 36, 0.35);
   border-radius: 26px;
   padding: 20px;
-  box-shadow: 0 24px 60px rgba(13, 148, 136, 0.22), 0 4px 14px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 42px rgba(245, 158, 11, 0.28);
   animation: cardIn 0.5s ease both;
 }
 
@@ -50,14 +61,14 @@ body {
 .topbar h1 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #0f766e;
+  color: #fbbf24;
   letter-spacing: 0.3px;
 }
 
 .angle-btn {
-  border: 1.5px solid #14b8a6;
-  background: #ccfbf1;
-  color: #0f766e;
+  border: 1.5px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
   font-weight: 800;
   font-size: 0.8rem;
   border-radius: 999px;
@@ -67,7 +78,7 @@ body {
 }
 
 .angle-btn:hover {
-  background: #99f6e4;
+  background: rgba(245, 158, 11, 0.32);
 }
 
 .angle-btn:active {
@@ -75,20 +86,20 @@ body {
 }
 
 .display {
-  background: linear-gradient(160deg, #ecfdf5, #f0fdfa);
-  border: 1px solid #a7f3d0;
+  background: linear-gradient(160deg, #1c1917, #292524);
+  border: 1px solid rgba(251, 191, 36, 0.4);
   border-radius: 16px;
   padding: 14px 16px;
   margin-bottom: 14px;
   text-align: right;
   overflow-x: auto;
   white-space: nowrap;
-  box-shadow: inset 0 2px 8px rgba(13, 148, 136, 0.08);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(245, 158, 11, 0.12);
 }
 
 .expression {
   min-height: 1.3em;
-  color: #64748b;
+  color: #fcd34d;
   font-size: 1rem;
 }
 
@@ -96,12 +107,13 @@ body {
   min-height: 1.4em;
   font-size: 2rem;
   font-weight: 800;
-  color: #0f766e;
+  color: #fffbeb;
   margin-top: 2px;
+  text-shadow: 0 0 18px rgba(251, 191, 36, 0.55);
 }
 
 .result.error {
-  color: #dc2626;
+  color: #fca5a5;
   font-size: 1.3rem;
 }
 
@@ -118,71 +130,71 @@ body {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  background: #ffffff;
-  color: #1e293b;
-  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+  background: rgba(68, 64, 60, 0.85);
+  color: #fef3c7;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
   transition: background 0.12s ease, transform 0.06s ease, box-shadow 0.12s ease;
 }
 
 .key:hover {
-  background: #f0fdfa;
-  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.18);
+  background: #57534e;
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25);
   transform: translateY(-1px);
 }
 
 .key:active {
   transform: scale(0.94);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .key.num {
-  background: #f8fafc;
+  background: #292524;
   font-size: 1.15rem;
   font-weight: 700;
 }
 
 .key.fn {
-  color: #0d9488;
+  color: #fbbf24;
   font-size: 0.9rem;
 }
 
 .key.op {
-  background: linear-gradient(145deg, #14b8a6, #059669);
-  color: #ffffff;
+  background: linear-gradient(145deg, #f59e0b, #d97706);
+  color: #fffbeb;
   font-size: 1.15rem;
-  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.35);
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.4);
 }
 
 .key.op:hover {
-  background: linear-gradient(145deg, #2dd4bf, #10b981);
+  background: linear-gradient(145deg, #fbbf24, #ea580c);
 }
 
 .key.danger {
-  background: #fef2f2;
-  color: #dc2626;
+  background: #450a0a;
+  color: #fca5a5;
 }
 
 .key.danger:hover {
-  background: #fee2e2;
+  background: #7f1d1d;
 }
 
 .key.equals {
   grid-column: span 4;
-  background: linear-gradient(90deg, #0d9488, #059669 55%, #10b981);
-  color: #fff;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b 55%, #d97706);
+  color: #451a03;
   font-size: 1.3rem;
   font-weight: 800;
-  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.4);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.45);
 }
 
 .key.equals:hover {
-  background: linear-gradient(90deg, #14b8a6, #10b981 55%, #34d399);
+  background: linear-gradient(90deg, #fde68a, #fbbf24 55%, #f59e0b);
   filter: brightness(1.05);
 }
 
 .history {
   margin-top: 16px;
-  border-top: 1px solid #ccfbf1;
+  border-top: 1px solid rgba(251, 191, 36, 0.3);
   padding-top: 10px;
 }
 
@@ -191,14 +203,14 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 0.85rem;
-  color: #64748b;
+  color: #d6d3d1;
   margin-bottom: 6px;
 }
 
 .history-head button {
   background: none;
   border: none;
-  color: #0d9488;
+  color: #fbbf24;
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 600;
@@ -215,16 +227,16 @@ body {
 
 #historyList li {
   font-size: 0.85rem;
-  color: #334155;
+  color: #fef3c7;
   text-align: right;
   cursor: pointer;
-  background: #f0fdfa;
+  background: rgba(245, 158, 11, 0.12);
   border-radius: 8px;
   padding: 4px 8px;
   transition: background 0.12s ease;
 }
 
 #historyList li:hover {
-  background: #ccfbf1;
-  color: #0f766e;
+  background: rgba(245, 158, 11, 0.25);
+  color: #fffbeb;
 }
