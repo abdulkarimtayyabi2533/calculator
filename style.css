@@ -1,14 +1,14 @@
-/* Day 9 — Scientific Calculator — "Sakura blush glass" (DRAFT, NOT pushed)
-   Prepared 2026-11-26 for the 2026-11-27 14:30 PKT streak run.
-   Apply by replacing ~/workspace/calculator/style.css with this file,
-   then push via the token helper as the cron definition instructs.
+/* Day 12 — Scientific Calculator — "Graphite silver glass"
+   Applied 2026-11-30, pushed as Day 12 of the GitHub streak.
    Only style.css changes; index.html / script.js untouched, so all
-   functionality stays the same. Same selectors as the current live
-   style.css (midnight gold glass, Day 6).
-   Distinct from Day 3 on this project (light mint frost) and Day 6
-   (midnight gold glass), and from Day 1 sunset, Day 2 emerald aurora,
-   Day 4 ocean sapphire, Day 5 ruby crimson, Day 7 amethyst violet and
-   Day 8 coral peach glass. No soft pink/blush theme has shipped yet. */
+   functionality stays the same. Same selectors as the previous live
+   style.css (sakura blush glass, Day 9).
+   Distinct from Day 3 on this project (light mint frost), Day 6
+   (midnight gold glass) and Day 9 (sakura blush glass), and from
+   Day 1 sunset, Day 2 aurora, Day 4 ocean sapphire, Day 5
+   ruby crimson, Day 7 amethyst violet, Day 8 coral peach, Day 10
+   copper bronze and Day 11 sunshine lemon glass. No monochrome
+   slate/silver theme has shipped yet. */
 
 * {
   box-sizing: border-box;
@@ -18,10 +18,10 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #fdf2f8, #fce7f3 30%, #fbcfe8 65%, #f9a8d4);
+  background: linear-gradient(135deg, #0f172a, #1e293b 30%, #334155 65%, #475569);
   background-size: 200% 200%;
-  animation: sakuraShift 14s ease-in-out infinite alternate;
-  color: #831843;
+  animation: graphiteShift 14s ease-in-out infinite alternate;
+  color: #e2e8f0;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -29,7 +29,7 @@ body {
   padding: 16px;
 }
 
-@keyframes sakuraShift {
+@keyframes graphiteShift {
   from { background-position: 0% 0%; }
   to { background-position: 100% 100%; }
 }
@@ -37,13 +37,13 @@ body {
 .calculator {
   width: 100%;
   max-width: 400px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(15, 23, 42, 0.62);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(244, 114, 182, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.5);
   border-radius: 26px;
   padding: 20px;
-  box-shadow: 0 24px 60px rgba(190, 24, 93, 0.25), 0 0 42px rgba(244, 114, 182, 0.35);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55), 0 0 42px rgba(148, 163, 184, 0.35);
   animation: cardIn 0.5s ease both;
 }
 
@@ -62,14 +62,14 @@ body {
 .topbar h1 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #db2777;
+  color: #f1f5f9;
   letter-spacing: 0.3px;
 }
 
 .angle-btn {
-  border: 1.5px solid #ec4899;
-  background: rgba(236, 72, 153, 0.12);
-  color: #be185d;
+  border: 1.5px solid #94a3b8;
+  background: rgba(148, 163, 184, 0.15);
+  color: #e2e8f0;
   font-weight: 800;
   font-size: 0.8rem;
   border-radius: 999px;
@@ -79,7 +79,7 @@ body {
 }
 
 .angle-btn:hover {
-  background: rgba(236, 72, 153, 0.25);
+  background: rgba(148, 163, 184, 0.3);
 }
 
 .angle-btn:active {
@@ -87,20 +87,20 @@ body {
 }
 
 .display {
-  background: linear-gradient(160deg, #fff1f2, #fce7f3);
-  border: 1px solid rgba(244, 114, 182, 0.5);
+  background: linear-gradient(160deg, #1e293b, #0f172a);
+  border: 1px solid rgba(148, 163, 184, 0.5);
   border-radius: 16px;
   padding: 14px 16px;
   margin-bottom: 14px;
   text-align: right;
   overflow-x: auto;
   white-space: nowrap;
-  box-shadow: inset 0 2px 12px rgba(190, 24, 93, 0.12), inset 0 0 24px rgba(244, 114, 182, 0.18);
+  box-shadow: inset 0 2px 12px rgba(2, 6, 23, 0.5), inset 0 0 24px rgba(148, 163, 184, 0.2);
 }
 
 .expression {
   min-height: 1.3em;
-  color: #db2777;
+  color: #94a3b8;
   font-size: 1rem;
 }
 
@@ -108,13 +108,13 @@ body {
   min-height: 1.4em;
   font-size: 2rem;
   font-weight: 800;
-  color: #831843;
+  color: #f8fafc;
   margin-top: 2px;
-  text-shadow: 0 0 18px rgba(244, 114, 182, 0.55);
+  text-shadow: 0 0 18px rgba(226, 232, 240, 0.55);
 }
 
 .result.error {
-  color: #e11d48;
+  color: #fca5a5;
   font-size: 1.3rem;
 }
 
@@ -131,71 +131,71 @@ body {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.85);
-  color: #9d174d;
-  box-shadow: 0 2px 5px rgba(190, 24, 93, 0.18);
+  background: rgba(148, 163, 184, 0.18);
+  color: #e2e8f0;
+  box-shadow: 0 2px 5px rgba(2, 6, 23, 0.45);
   transition: background 0.12s ease, transform 0.06s ease, box-shadow 0.12s ease;
 }
 
 .key:hover {
-  background: #fce7f3;
-  box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+  background: rgba(148, 163, 184, 0.32);
+  box-shadow: 0 4px 10px rgba(148, 163, 184, 0.35);
   transform: translateY(-1px);
 }
 
 .key:active {
   transform: scale(0.94);
-  box-shadow: 0 1px 3px rgba(190, 24, 93, 0.2);
+  box-shadow: 0 1px 3px rgba(2, 6, 23, 0.5);
 }
 
 .key.num {
-  background: #ffffff;
+  background: #334155;
   font-size: 1.15rem;
   font-weight: 700;
 }
 
 .key.fn {
-  color: #db2777;
+  color: #cbd5e1;
   font-size: 0.9rem;
 }
 
 .key.op {
-  background: linear-gradient(145deg, #ec4899, #db2777);
-  color: #fff1f2;
+  background: linear-gradient(145deg, #94a3b8, #64748b);
+  color: #0f172a;
   font-size: 1.15rem;
-  box-shadow: 0 3px 10px rgba(219, 39, 119, 0.4);
+  box-shadow: 0 3px 10px rgba(100, 116, 139, 0.5);
 }
 
 .key.op:hover {
-  background: linear-gradient(145deg, #f472b6, #e11d48);
+  background: linear-gradient(145deg, #cbd5e1, #94a3b8);
 }
 
 .key.danger {
-  background: #ffe4e6;
-  color: #be123c;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
 }
 
 .key.danger:hover {
-  background: #fecdd3;
+  background: rgba(239, 68, 68, 0.35);
 }
 
 .key.equals {
   grid-column: span 4;
-  background: linear-gradient(90deg, #f472b6, #ec4899 55%, #db2777);
-  color: #fff1f2;
+  background: linear-gradient(90deg, #e2e8f0, #94a3b8 55%, #64748b);
+  color: #0f172a;
   font-size: 1.3rem;
   font-weight: 800;
-  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.45);
+  box-shadow: 0 6px 18px rgba(148, 163, 184, 0.45);
 }
 
 .key.equals:hover {
-  background: linear-gradient(90deg, #f9a8d4, #f472b6 55%, #ec4899);
+  background: linear-gradient(90deg, #f8fafc, #cbd5e1 55%, #94a3b8);
   filter: brightness(1.05);
 }
 
 .history {
   margin-top: 16px;
-  border-top: 1px solid rgba(219, 39, 119, 0.3);
+  border-top: 1px solid rgba(148, 163, 184, 0.4);
   padding-top: 10px;
 }
 
@@ -204,14 +204,14 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 0.85rem;
-  color: #9d174d;
+  color: #94a3b8;
   margin-bottom: 6px;
 }
 
 .history-head button {
   background: none;
   border: none;
-  color: #db2777;
+  color: #cbd5e1;
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 600;
@@ -228,16 +228,16 @@ body {
 
 #historyList li {
   font-size: 0.85rem;
-  color: #831843;
+  color: #e2e8f0;
   text-align: right;
   cursor: pointer;
-  background: rgba(236, 72, 153, 0.12);
+  background: rgba(148, 163, 184, 0.15);
   border-radius: 8px;
   padding: 4px 8px;
   transition: background 0.12s ease;
 }
 
 #historyList li:hover {
-  background: rgba(236, 72, 153, 0.25);
-  color: #9d174d;
+  background: rgba(148, 163, 184, 0.3);
+  color: #f8fafc;
 }
