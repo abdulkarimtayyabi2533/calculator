@@ -1,17 +1,18 @@
-/* Day 18 — Scientific Calculator — "Rose gold glass"
-   Applied 2026-12-06, pushed as Day 18 of the GitHub streak.
+/* Day 21 — Scientific Calculator — "Royal indigo glass"
+   Applied 2026-12-09, pushed as Day 21 of the GitHub streak.
    Only style.css changes; index.html / script.js untouched, so all
    functionality stays the same. Same selectors as the current live
-   style.css (neon cyber glass, Day 15); only the keyframe name
-   changed (neonShift -> roseShift) and the colours.
+   style.css (rose gold glass, Day 18); only the keyframe name
+   changed (roseShift -> indigoShift) and the colours.
    Distinct from Day 3 on this project (light mint frost), Day 6
    (midnight gold glass), Day 9 (sakura blush glass), Day 12
-   (graphite silver glass) and Day 15 (neon cyber glass), and from
-   Day 1 sunset, Day 2 aurora glass, Day 4 ocean sapphire, Day 5
-   ruby crimson, Day 7 amethyst violet, Day 8 coral peach, Day 10
-   copper bronze, Day 11 sunshine lemon, Day 13 turquoise lagoon,
-   Day 14 arctic glacier, Day 16 emerald forest and Day 17 lavender
-   mist glass. No warm rose-gold theme has shipped yet. */
+   (graphite silver glass), Day 15 (neon cyber glass) and Day 18
+   (rose gold glass), and from Day 1 sunset, Day 2 aurora glass,
+   Day 4 ocean sapphire, Day 5 ruby crimson, Day 7 amethyst violet,
+   Day 8 coral peach, Day 10 copper bronze, Day 11 sunshine lemon,
+   Day 13 turquoise lagoon, Day 14 arctic glacier, Day 16 emerald
+   forest, Day 17 lavender mist, Day 19 pearl ivory and Day 20
+   mocha caramel glass. No royal-indigo theme has shipped yet. */
 
 * {
   box-sizing: border-box;
@@ -21,10 +22,10 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #fff1f2, #fbcfe8 30%, #fda4af 55%, #e7a78a 80%, #b45309);
+  background: linear-gradient(135deg, #eef2ff, #c7d2fe 30%, #a5b4fc 55%, #4f46e5 80%, #4338ca);
   background-size: 200% 200%;
-  animation: roseShift 14s ease-in-out infinite alternate;
-  color: #431407;
+  animation: indigoShift 14s ease-in-out infinite alternate;
+  color: #1e1b4b;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -32,7 +33,7 @@ body {
   padding: 16px;
 }
 
-@keyframes roseShift {
+@keyframes indigoShift {
   from { background-position: 0% 0%; }
   to { background-position: 100% 100%; }
 }
@@ -43,10 +44,10 @@ body {
   background: rgba(255, 241, 242, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(225, 165, 130, 0.6);
+  border: 1px solid rgba(99, 102, 241, 0.55);
   border-radius: 26px;
   padding: 20px;
-  box-shadow: 0 24px 60px rgba(124, 45, 18, 0.25), 0 0 42px rgba(244, 114, 182, 0.35);
+  box-shadow: 0 24px 60px rgba(30, 27, 75, 0.25), 0 0 42px rgba(99, 102, 241, 0.35);
   animation: cardIn 0.5s ease both;
 }
 
@@ -65,14 +66,14 @@ body {
 .topbar h1 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #7c2d12;
+  color: #312e81;
   letter-spacing: 0.3px;
 }
 
 .angle-btn {
-  border: 1.5px solid #b45309;
-  background: rgba(180, 83, 9, 0.12);
-  color: #9a3412;
+  border: 1.5px solid #4338ca;
+  background: rgba(67, 56, 202, 0.12);
+  color: #3730a3;
   font-weight: 800;
   font-size: 0.8rem;
   border-radius: 999px;
@@ -82,7 +83,7 @@ body {
 }
 
 .angle-btn:hover {
-  background: rgba(180, 83, 9, 0.25);
+  background: rgba(67, 56, 202, 0.25);
 }
 
 .angle-btn:active {
@@ -90,20 +91,20 @@ body {
 }
 
 .display {
-  background: linear-gradient(160deg, #fff7ed, #ffe4e6);
-  border: 1px solid rgba(225, 165, 130, 0.6);
+  background: linear-gradient(160deg, #eef2ff, #e0e7ff);
+  border: 1px solid rgba(99, 102, 241, 0.55);
   border-radius: 16px;
   padding: 14px 16px;
   margin-bottom: 14px;
   text-align: right;
   overflow-x: auto;
   white-space: nowrap;
-  box-shadow: inset 0 2px 12px rgba(124, 45, 18, 0.12), inset 0 0 24px rgba(244, 114, 182, 0.25);
+  box-shadow: inset 0 2px 12px rgba(30, 27, 75, 0.12), inset 0 0 24px rgba(99, 102, 241, 0.25);
 }
 
 .expression {
   min-height: 1.3em;
-  color: #be123c;
+  color: #4f46e5;
   font-size: 1rem;
 }
 
@@ -111,9 +112,9 @@ body {
   min-height: 1.4em;
   font-size: 2rem;
   font-weight: 800;
-  color: #7c2d12;
+  color: #312e81;
   margin-top: 2px;
-  text-shadow: 0 0 18px rgba(244, 114, 182, 0.55);
+  text-shadow: 0 0 18px rgba(99, 102, 241, 0.55);
 }
 
 .result.error {
@@ -134,43 +135,43 @@ body {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  background: rgba(190, 83, 9, 0.12);
-  color: #431407;
+  background: rgba(79, 70, 229, 0.12);
+  color: #1e1b4b;
   box-shadow: 0 2px 5px rgba(124, 45, 18, 0.2);
   transition: background 0.12s ease, transform 0.06s ease, box-shadow 0.12s ease;
 }
 
 .key:hover {
-  background: rgba(190, 83, 9, 0.28);
-  box-shadow: 0 4px 10px rgba(244, 114, 182, 0.35);
+  background: rgba(79, 70, 229, 0.28);
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.35);
   transform: translateY(-1px);
 }
 
 .key:active {
   transform: scale(0.94);
-  box-shadow: 0 1px 3px rgba(124, 45, 18, 0.25);
+  box-shadow: 0 1px 3px rgba(30, 27, 75, 0.25);
 }
 
 .key.num {
-  background: #fff1f2;
+  background: #eef2ff;
   font-size: 1.15rem;
   font-weight: 700;
 }
 
 .key.fn {
-  color: #b45309;
+  color: #4338ca;
   font-size: 0.9rem;
 }
 
 .key.op {
-  background: linear-gradient(145deg, #fb7185, #e11d48);
-  color: #fff1f2;
+  background: linear-gradient(145deg, #818cf8, #4f46e5);
+  color: #eef2ff;
   font-size: 1.15rem;
-  box-shadow: 0 3px 10px rgba(225, 29, 72, 0.45);
+  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.45);
 }
 
 .key.op:hover {
-  background: linear-gradient(145deg, #fda4af, #fb7185);
+  background: linear-gradient(145deg, #a5b4fc, #818cf8);
 }
 
 .key.danger {
@@ -184,21 +185,21 @@ body {
 
 .key.equals {
   grid-column: span 4;
-  background: linear-gradient(90deg, #b45309, #92400e 55%, #78350f);
-  color: #fef3c7;
+  background: linear-gradient(90deg, #4338ca, #3730a3 55%, #1e1b4b);
+  color: #e0e7ff;
   font-size: 1.3rem;
   font-weight: 800;
-  box-shadow: 0 6px 18px rgba(180, 83, 9, 0.45);
+  box-shadow: 0 6px 18px rgba(67, 56, 202, 0.45);
 }
 
 .key.equals:hover {
-  background: linear-gradient(90deg, #d97706, #b45309 55%, #92400e);
+  background: linear-gradient(90deg, #6366f1, #4338ca 55%, #3730a3);
   filter: brightness(1.05);
 }
 
 .history {
   margin-top: 16px;
-  border-top: 1px solid rgba(180, 83, 9, 0.4);
+  border-top: 1px solid rgba(67, 56, 202, 0.4);
   padding-top: 10px;
 }
 
@@ -207,14 +208,14 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 0.85rem;
-  color: #be123c;
+  color: #4f46e5;
   margin-bottom: 6px;
 }
 
 .history-head button {
   background: none;
   border: none;
-  color: #9f1239;
+  color: #3730a3;
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 600;
@@ -231,16 +232,16 @@ body {
 
 #historyList li {
   font-size: 0.85rem;
-  color: #431407;
+  color: #1e1b4b;
   text-align: right;
   cursor: pointer;
-  background: rgba(190, 83, 9, 0.1);
+  background: rgba(79, 70, 229, 0.1);
   border-radius: 8px;
   padding: 4px 8px;
   transition: background 0.12s ease;
 }
 
 #historyList li:hover {
-  background: rgba(190, 83, 9, 0.22);
-  color: #7c2d12;
+  background: rgba(79, 70, 229, 0.22);
+  color: #312e81;
 }
