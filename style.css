@@ -1,18 +1,14 @@
-/* Day 21 — Scientific Calculator — "Royal indigo glass"
-   Applied 2026-12-09, pushed as Day 21 of the GitHub streak.
+/* Day 24 — Scientific Calculator — "Sage olive glass"
+   Prepared 2026-12-11 for 2026-12-12, Day 24 of the GitHub streak.
    Only style.css changes; index.html / script.js untouched, so all
    functionality stays the same. Same selectors as the current live
-   style.css (rose gold glass, Day 18); only the keyframe name
-   changed (roseShift -> indigoShift) and the colours.
-   Distinct from Day 3 on this project (light mint frost), Day 6
-   (midnight gold glass), Day 9 (sakura blush glass), Day 12
-   (graphite silver glass), Day 15 (neon cyber glass) and Day 18
-   (rose gold glass), and from Day 1 sunset, Day 2 aurora glass,
-   Day 4 ocean sapphire, Day 5 ruby crimson, Day 7 amethyst violet,
-   Day 8 coral peach, Day 10 copper bronze, Day 11 sunshine lemon,
-   Day 13 turquoise lagoon, Day 14 arctic glacier, Day 16 emerald
-   forest, Day 17 lavender mist, Day 19 pearl ivory and Day 20
-   mocha caramel glass. No royal-indigo theme has shipped yet. */
+   style.css (royal indigo glass, Day 21); only the keyframe name
+   changed (indigoShift -> sageShift) and the colours: soft sage/olive
+   animated gradient background, frosted cream-sage glass card, pale
+   sage display with olive glow, sage function keys, olive-gradient
+   operator buttons and a deep forest-olive equals button.
+   Theme name checked unused against Days 1-23 in streak-state.json.
+   No sage-olive theme has shipped yet. */
 
 * {
   box-sizing: border-box;
@@ -22,10 +18,10 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #eef2ff, #c7d2fe 30%, #a5b4fc 55%, #4f46e5 80%, #4338ca);
+  background: linear-gradient(135deg, #f7f8ec, #d9e2c0 30%, #b5c48c 55%, #6b7f3e 80%, #556b2f);
   background-size: 200% 200%;
-  animation: indigoShift 14s ease-in-out infinite alternate;
-  color: #1e1b4b;
+  animation: sageShift 14s ease-in-out infinite alternate;
+  color: #2f3a1e;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -33,7 +29,7 @@ body {
   padding: 16px;
 }
 
-@keyframes indigoShift {
+@keyframes sageShift {
   from { background-position: 0% 0%; }
   to { background-position: 100% 100%; }
 }
@@ -41,13 +37,13 @@ body {
 .calculator {
   width: 100%;
   max-width: 400px;
-  background: rgba(255, 241, 242, 0.72);
+  background: rgba(247, 248, 236, 0.75);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(99, 102, 241, 0.55);
+  border: 1px solid rgba(107, 127, 62, 0.55);
   border-radius: 26px;
   padding: 20px;
-  box-shadow: 0 24px 60px rgba(30, 27, 75, 0.25), 0 0 42px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 24px 60px rgba(47, 58, 30, 0.25), 0 0 42px rgba(107, 127, 62, 0.35);
   animation: cardIn 0.5s ease both;
 }
 
@@ -66,14 +62,14 @@ body {
 .topbar h1 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #312e81;
+  color: #3d4a24;
   letter-spacing: 0.3px;
 }
 
 .angle-btn {
-  border: 1.5px solid #4338ca;
-  background: rgba(67, 56, 202, 0.12);
-  color: #3730a3;
+  border: 1.5px solid #556b2f;
+  background: rgba(85, 107, 47, 0.12);
+  color: #465c26;
   font-weight: 800;
   font-size: 0.8rem;
   border-radius: 999px;
@@ -83,7 +79,7 @@ body {
 }
 
 .angle-btn:hover {
-  background: rgba(67, 56, 202, 0.25);
+  background: rgba(85, 107, 47, 0.25);
 }
 
 .angle-btn:active {
@@ -91,20 +87,20 @@ body {
 }
 
 .display {
-  background: linear-gradient(160deg, #eef2ff, #e0e7ff);
-  border: 1px solid rgba(99, 102, 241, 0.55);
+  background: linear-gradient(160deg, #f7f8ec, #e6ecd2);
+  border: 1px solid rgba(107, 127, 62, 0.55);
   border-radius: 16px;
   padding: 14px 16px;
   margin-bottom: 14px;
   text-align: right;
   overflow-x: auto;
   white-space: nowrap;
-  box-shadow: inset 0 2px 12px rgba(30, 27, 75, 0.12), inset 0 0 24px rgba(99, 102, 241, 0.25);
+  box-shadow: inset 0 2px 12px rgba(47, 58, 30, 0.12), inset 0 0 24px rgba(107, 127, 62, 0.25);
 }
 
 .expression {
   min-height: 1.3em;
-  color: #4f46e5;
+  color: #6b7f3e;
   font-size: 1rem;
 }
 
@@ -112,9 +108,9 @@ body {
   min-height: 1.4em;
   font-size: 2rem;
   font-weight: 800;
-  color: #312e81;
+  color: #3d4a24;
   margin-top: 2px;
-  text-shadow: 0 0 18px rgba(99, 102, 241, 0.55);
+  text-shadow: 0 0 18px rgba(107, 127, 62, 0.55);
 }
 
 .result.error {
@@ -135,43 +131,43 @@ body {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  background: rgba(79, 70, 229, 0.12);
-  color: #1e1b4b;
-  box-shadow: 0 2px 5px rgba(124, 45, 18, 0.2);
+  background: rgba(107, 127, 62, 0.12);
+  color: #2f3a1e;
+  box-shadow: 0 2px 5px rgba(47, 58, 30, 0.2);
   transition: background 0.12s ease, transform 0.06s ease, box-shadow 0.12s ease;
 }
 
 .key:hover {
-  background: rgba(79, 70, 229, 0.28);
-  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.35);
+  background: rgba(107, 127, 62, 0.28);
+  box-shadow: 0 4px 10px rgba(107, 127, 62, 0.35);
   transform: translateY(-1px);
 }
 
 .key:active {
   transform: scale(0.94);
-  box-shadow: 0 1px 3px rgba(30, 27, 75, 0.25);
+  box-shadow: 0 1px 3px rgba(47, 58, 30, 0.25);
 }
 
 .key.num {
-  background: #eef2ff;
+  background: #f7f8ec;
   font-size: 1.15rem;
   font-weight: 700;
 }
 
 .key.fn {
-  color: #4338ca;
+  color: #556b2f;
   font-size: 0.9rem;
 }
 
 .key.op {
-  background: linear-gradient(145deg, #818cf8, #4f46e5);
-  color: #eef2ff;
+  background: linear-gradient(145deg, #a3b86b, #6b7f3e);
+  color: #f7f8ec;
   font-size: 1.15rem;
-  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.45);
+  box-shadow: 0 3px 10px rgba(107, 127, 62, 0.45);
 }
 
 .key.op:hover {
-  background: linear-gradient(145deg, #a5b4fc, #818cf8);
+  background: linear-gradient(145deg, #b5c48c, #a3b86b);
 }
 
 .key.danger {
@@ -185,21 +181,21 @@ body {
 
 .key.equals {
   grid-column: span 4;
-  background: linear-gradient(90deg, #4338ca, #3730a3 55%, #1e1b4b);
-  color: #e0e7ff;
+  background: linear-gradient(90deg, #556b2f, #465c26 55%, #2f3a1e);
+  color: #e6ecd2;
   font-size: 1.3rem;
   font-weight: 800;
-  box-shadow: 0 6px 18px rgba(67, 56, 202, 0.45);
+  box-shadow: 0 6px 18px rgba(85, 107, 47, 0.45);
 }
 
 .key.equals:hover {
-  background: linear-gradient(90deg, #6366f1, #4338ca 55%, #3730a3);
+  background: linear-gradient(90deg, #7d9450, #556b2f 55%, #465c26);
   filter: brightness(1.05);
 }
 
 .history {
   margin-top: 16px;
-  border-top: 1px solid rgba(67, 56, 202, 0.4);
+  border-top: 1px solid rgba(85, 107, 47, 0.4);
   padding-top: 10px;
 }
 
@@ -208,14 +204,14 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 0.85rem;
-  color: #4f46e5;
+  color: #6b7f3e;
   margin-bottom: 6px;
 }
 
 .history-head button {
   background: none;
   border: none;
-  color: #3730a3;
+  color: #465c26;
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 600;
@@ -232,16 +228,16 @@ body {
 
 #historyList li {
   font-size: 0.85rem;
-  color: #1e1b4b;
+  color: #2f3a1e;
   text-align: right;
   cursor: pointer;
-  background: rgba(79, 70, 229, 0.1);
+  background: rgba(107, 127, 62, 0.1);
   border-radius: 8px;
   padding: 4px 8px;
   transition: background 0.12s ease;
 }
 
 #historyList li:hover {
-  background: rgba(79, 70, 229, 0.22);
-  color: #312e81;
+  background: rgba(107, 127, 62, 0.22);
+  color: #3d4a24;
 }
