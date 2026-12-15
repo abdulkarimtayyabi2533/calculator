@@ -1,14 +1,10 @@
-/* Day 24 — Scientific Calculator — "Sage olive glass"
-   Prepared 2026-12-11 for 2026-12-12, Day 24 of the GitHub streak.
-   Only style.css changes; index.html / script.js untouched, so all
-   functionality stays the same. Same selectors as the current live
-   style.css (royal indigo glass, Day 21); only the keyframe name
-   changed (indigoShift -> sageShift) and the colours: soft sage/olive
-   animated gradient background, frosted cream-sage glass card, pale
-   sage display with olive glow, sage function keys, olive-gradient
-   operator buttons and a deep forest-olive equals button.
-   Theme name checked unused against Days 1-23 in streak-state.json.
-   No sage-olive theme has shipped yet. */
+/* Day 27 — Scientific Calculator — "Teal copper glass" (DRAFT, NOT pushed)
+   Prepared 2026-12-13 for the 2026-12-15 14:30 PKT streak run.
+   Teal animated gradient background, frosted mint-white glass card, pale mint display with teal glow, teal function keys and operator buttons, copper gradient equals button.
+   Only style.css changes; index.html / script.js untouched.
+   Same selectors as the current live style.css; braces verified balanced.
+   Theme name checked unused against Days 1-25 in streak-state.json and
+   against the other prepared final-week drafts (Days 26-31). */
 
 * {
   box-sizing: border-box;
@@ -18,10 +14,10 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #f7f8ec, #d9e2c0 30%, #b5c48c 55%, #6b7f3e 80%, #556b2f);
+  background: linear-gradient(135deg, #f0fdf9, #ccfbf1 30%, #99f6e4 55%, #0d9488 80%, #0f766e);
   background-size: 200% 200%;
-  animation: sageShift 14s ease-in-out infinite alternate;
-  color: #2f3a1e;
+  animation: tealShift 14s ease-in-out infinite alternate;
+  color: #042f2e;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -29,7 +25,7 @@ body {
   padding: 16px;
 }
 
-@keyframes sageShift {
+@keyframes tealShift {
   from { background-position: 0% 0%; }
   to { background-position: 100% 100%; }
 }
@@ -37,13 +33,13 @@ body {
 .calculator {
   width: 100%;
   max-width: 400px;
-  background: rgba(247, 248, 236, 0.75);
+  background: rgba(240, 253, 249, 0.75);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(107, 127, 62, 0.55);
+  border: 1px solid rgba(13, 148, 136, 0.55);
   border-radius: 26px;
   padding: 20px;
-  box-shadow: 0 24px 60px rgba(47, 58, 30, 0.25), 0 0 42px rgba(107, 127, 62, 0.35);
+  box-shadow: 0 24px 60px rgba(4, 47, 46, 0.25), 0 0 42px rgba(13, 148, 136, 0.35);
   animation: cardIn 0.5s ease both;
 }
 
@@ -62,14 +58,14 @@ body {
 .topbar h1 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #3d4a24;
+  color: #134e4a;
   letter-spacing: 0.3px;
 }
 
 .angle-btn {
-  border: 1.5px solid #556b2f;
-  background: rgba(85, 107, 47, 0.12);
-  color: #465c26;
+  border: 1.5px solid #0f766e;
+  background: rgba(15, 118, 110, 0.12);
+  color: #115e59;
   font-weight: 800;
   font-size: 0.8rem;
   border-radius: 999px;
@@ -79,7 +75,7 @@ body {
 }
 
 .angle-btn:hover {
-  background: rgba(85, 107, 47, 0.25);
+  background: rgba(15, 118, 110, 0.25);
 }
 
 .angle-btn:active {
@@ -87,20 +83,20 @@ body {
 }
 
 .display {
-  background: linear-gradient(160deg, #f7f8ec, #e6ecd2);
-  border: 1px solid rgba(107, 127, 62, 0.55);
+  background: linear-gradient(160deg, #f0fdf9, #f0fdfa);
+  border: 1px solid rgba(13, 148, 136, 0.55);
   border-radius: 16px;
   padding: 14px 16px;
   margin-bottom: 14px;
   text-align: right;
   overflow-x: auto;
   white-space: nowrap;
-  box-shadow: inset 0 2px 12px rgba(47, 58, 30, 0.12), inset 0 0 24px rgba(107, 127, 62, 0.25);
+  box-shadow: inset 0 2px 12px rgba(4, 47, 46, 0.12), inset 0 0 24px rgba(13, 148, 136, 0.25);
 }
 
 .expression {
   min-height: 1.3em;
-  color: #6b7f3e;
+  color: #0d9488;
   font-size: 1rem;
 }
 
@@ -108,9 +104,9 @@ body {
   min-height: 1.4em;
   font-size: 2rem;
   font-weight: 800;
-  color: #3d4a24;
+  color: #134e4a;
   margin-top: 2px;
-  text-shadow: 0 0 18px rgba(107, 127, 62, 0.55);
+  text-shadow: 0 0 18px rgba(13, 148, 136, 0.55);
 }
 
 .result.error {
@@ -131,43 +127,43 @@ body {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  background: rgba(107, 127, 62, 0.12);
-  color: #2f3a1e;
-  box-shadow: 0 2px 5px rgba(47, 58, 30, 0.2);
+  background: rgba(13, 148, 136, 0.12);
+  color: #042f2e;
+  box-shadow: 0 2px 5px rgba(4, 47, 46, 0.2);
   transition: background 0.12s ease, transform 0.06s ease, box-shadow 0.12s ease;
 }
 
 .key:hover {
-  background: rgba(107, 127, 62, 0.28);
-  box-shadow: 0 4px 10px rgba(107, 127, 62, 0.35);
+  background: rgba(13, 148, 136, 0.28);
+  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.35);
   transform: translateY(-1px);
 }
 
 .key:active {
   transform: scale(0.94);
-  box-shadow: 0 1px 3px rgba(47, 58, 30, 0.25);
+  box-shadow: 0 1px 3px rgba(4, 47, 46, 0.25);
 }
 
 .key.num {
-  background: #f7f8ec;
+  background: #f0fdf9;
   font-size: 1.15rem;
   font-weight: 700;
 }
 
 .key.fn {
-  color: #556b2f;
+  color: #0f766e;
   font-size: 0.9rem;
 }
 
 .key.op {
-  background: linear-gradient(145deg, #a3b86b, #6b7f3e);
-  color: #f7f8ec;
+  background: linear-gradient(145deg, #5eead4, #0d9488);
+  color: #f0fdf9;
   font-size: 1.15rem;
-  box-shadow: 0 3px 10px rgba(107, 127, 62, 0.45);
+  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.45);
 }
 
 .key.op:hover {
-  background: linear-gradient(145deg, #b5c48c, #a3b86b);
+  background: linear-gradient(145deg, #99f6e4, #5eead4);
 }
 
 .key.danger {
@@ -181,21 +177,21 @@ body {
 
 .key.equals {
   grid-column: span 4;
-  background: linear-gradient(90deg, #556b2f, #465c26 55%, #2f3a1e);
-  color: #e6ecd2;
+  background: linear-gradient(90deg, #b87333, #c97b4a 55%, #8c4a1f);
+  color: #f0fdfa;
   font-size: 1.3rem;
   font-weight: 800;
-  box-shadow: 0 6px 18px rgba(85, 107, 47, 0.45);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.45);
 }
 
 .key.equals:hover {
-  background: linear-gradient(90deg, #7d9450, #556b2f 55%, #465c26);
+  background: linear-gradient(90deg, #d99a5c, #b87333 55%, #9a5a28);
   filter: brightness(1.05);
 }
 
 .history {
   margin-top: 16px;
-  border-top: 1px solid rgba(85, 107, 47, 0.4);
+  border-top: 1px solid rgba(15, 118, 110, 0.4);
   padding-top: 10px;
 }
 
@@ -204,14 +200,14 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 0.85rem;
-  color: #6b7f3e;
+  color: #0d9488;
   margin-bottom: 6px;
 }
 
 .history-head button {
   background: none;
   border: none;
-  color: #465c26;
+  color: #115e59;
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 600;
@@ -228,16 +224,16 @@ body {
 
 #historyList li {
   font-size: 0.85rem;
-  color: #2f3a1e;
+  color: #042f2e;
   text-align: right;
   cursor: pointer;
-  background: rgba(107, 127, 62, 0.1);
+  background: rgba(13, 148, 136, 0.1);
   border-radius: 8px;
   padding: 4px 8px;
   transition: background 0.12s ease;
 }
 
 #historyList li:hover {
-  background: rgba(107, 127, 62, 0.22);
-  color: #3d4a24;
+  background: rgba(13, 148, 136, 0.22);
+  color: #134e4a;
 }
