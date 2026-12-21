@@ -73,6 +73,27 @@
       <button id="equals" class="key equals">=</button>
     </div>
 
+    <section class="converter" aria-label="Unit converter">
+      <div class="converter-head">
+        <span>Unit Converter</span>
+        <select id="convCategory" aria-label="Conversion category">
+          <option value="length">Length</option>
+          <option value="weight">Weight</option>
+          <option value="temperature">Temperature</option>
+        </select>
+      </div>
+      <div class="converter-row">
+        <input id="convInput" type="number" inputmode="decimal" value="1" aria-label="Value to convert" />
+        <select id="convFrom" aria-label="Convert from"></select>
+      </div>
+      <div class="converter-row">
+        <button id="convSwap" class="conv-swap" title="Swap units" aria-label="Swap units">⇅ Swap</button>
+        <div id="convResult" class="conv-result">—</div>
+        <select id="convTo" aria-label="Convert to"></select>
+      </div>
+      <button id="convUse" class="conv-use">Use result in calculator</button>
+    </section>
+
     <div class="history">
       <div class="history-head">
         <span>History</span>
