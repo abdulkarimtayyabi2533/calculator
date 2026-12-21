@@ -9,6 +9,7 @@ A professional scientific calculator built with HTML, CSS, and JavaScript.
 - Powers and roots: x², xʸ, x!, 1/x
 - Constants: π, e
 - DEG / RAD angle mode toggle
+- Unit converter: length (mm, cm, m, km, inch, ft, yard, mile), weight (g, kg, tonne, lb, oz) and temperature (°C, °F, K), with a swap button and "Use result in calculator"
 - Calculation history (click a history entry to reuse its result)
 - Keyboard support (digits, operators, Enter for `=`, Backspace, Escape to clear)
 - Safe expression parser — no `eval()`
