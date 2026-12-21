@@ -244,10 +244,102 @@ angleBtn.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
   if (/^[0-9+\-*/.%^!()]$/.test(e.key)) insert(e.key === "*" ? "×" : e.key === "/" ? "÷" : e.key);
   else if (e.key === "Enter" || e.key === "=") evaluate();
   else if (e.key === "Backspace") document.getElementById("backspace").click();
   else if (e.key === "Escape") document.getElementById("clear").click();
 });
+
+
+// ---------- Unit converter (Day 33) ----------
+const UNITS = {
+  length: {
+    mm: { label: "mm", toBase: 0.001 },
+    cm: { label: "cm", toBase: 0.01 },
+    m: { label: "m", toBase: 1 },
+    km: { label: "km", toBase: 1000 },
+    in: { label: "inch", toBase: 0.0254 },
+    ft: { label: "ft", toBase: 0.3048 },
+    yd: { label: "yard", toBase: 0.9144 },
+    mi: { label: "mile", toBase: 1609.344 },
+  },
+  weight: {
+    g: { label: "g", toBase: 0.001 },
+    kg: { label: "kg", toBase: 1 },
+    t: { label: "tonne", toBase: 1000 },
+    lb: { label: "lb", toBase: 0.45359237 },
+    oz: { label: "oz", toBase: 0.028349523125 },
+  },
+  temperature: {
+    c: { label: "°C" },
+    f: { label: "°F" },
+    k: { label: "K" },
+  },
+};
+const DEFAULT_PAIR = { length: ["m", "ft"], weight: ["kg", "lb"], temperature: ["c", "f"] };
+
+const convCategory = document.getElementById("convCategory");
+const convInput = document.getElementById("convInput");
+const convFrom = document.getElementById("convFrom");
+const convTo = document.getElementById("convTo");
+const convResult = document.getElementById("convResult");
+let convValue = null;
+
+function fillUnits() {
+  const units = UNITS[convCategory.value];
+  for (const select of [convFrom, convTo]) {
+    select.innerHTML = "";
+    for (const [key, unit] of Object.entries(units)) {
+      const option = document.createElement("option");
+      option.value = key;
+      option.textContent = unit.label;
+      select.appendChild(option);
+    }
+  }
+  [convFrom.value, convTo.value] = DEFAULT_PAIR[convCategory.value];
+  convert();
+}
+
+function convert() {
+  const value = parseFloat(convInput.value);
+  if (!isFinite(value)) {
+    convValue = null;
+    convResult.textContent = "—";
+    return;
+  }
+  let result;
+  if (convCategory.value === "temperature") {
+    const celsius = convFrom.value === "c" ? value
+      : convFrom.value === "f" ? ((value - 32) * 5) / 9
+      : value - 273.15;
+    result = convTo.value === "c" ? celsius
+      : convTo.value === "f" ? (celsius * 9) / 5 + 32
+      : celsius + 273.15;
+  } else {
+    const units = UNITS[convCategory.value];
+    result = (value * units[convFrom.value].toBase) / units[convTo.value].toBase;
+  }
+  convValue = Math.round(result * 1e10) / 1e10;
+  convResult.textContent = String(convValue);
+}
+
+convCategory.addEventListener("change", fillUnits);
+convInput.addEventListener("input", convert);
+convFrom.addEventListener("change", convert);
+convTo.addEventListener("change", convert);
+document.getElementById("convSwap").addEventListener("click", () => {
+  [convFrom.value, convTo.value] = [convTo.value, convFrom.value];
+  if (convValue !== null) convInput.value = String(convValue);
+  convert();
+});
+document.getElementById("convUse").addEventListener("click", () => {
+  if (convValue === null) return;
+  expr = String(convValue);
+  justEvaluated = true;
+  render();
+  showResult(convValue);
+});
+fillUnits();
 
 render();
