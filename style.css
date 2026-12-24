@@ -272,6 +272,86 @@ body {
   color: #fef3c7;
 }
 
+/* Quadratic solver (Day 36) */
+.quadratic {
+  margin-top: 16px;
+  border-top: 1px solid rgba(126, 34, 206, 0.4);
+  padding-top: 12px;
+}
+
+.quadratic-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #9333ea;
+  margin-bottom: 8px;
+}
+
+.quadratic-eq {
+  color: #6b21a8;
+}
+
+.quadratic-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.quadratic-row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #6b21a8;
+  font-size: 0.9rem;
+}
+
+.quadratic-row input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(147, 51, 234, 0.55);
+  background: rgba(250, 245, 255, 0.9);
+  color: #3b0764;
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.quad-solve {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(90deg, #7e22ce, #6b21a8);
+  color: #fef3c7;
+  transition: filter 0.12s ease, transform 0.06s ease;
+}
+
+.quad-solve:hover { filter: brightness(1.08); }
+.quad-solve:active { transform: scale(0.97); }
+
+.quad-result {
+  margin-top: 8px;
+  background: linear-gradient(160deg, #faf5ff, #fef3c7);
+  border: 1px solid rgba(147, 51, 234, 0.55);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #581c87;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-x: auto;
+}
+
+.quad-result:empty { display: none; }
+
 .history {
   margin-top: 16px;
   border-top: 1px solid rgba(126, 34, 206, 0.4);
