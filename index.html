@@ -94,6 +94,20 @@
       <button id="convUse" class="conv-use">Use result in calculator</button>
     </section>
 
+    <section class="quadratic" aria-label="Quadratic equation solver">
+      <div class="quadratic-head">
+        <span>Quadratic Solver</span>
+        <span class="quadratic-eq">ax² + bx + c = 0</span>
+      </div>
+      <div class="quadratic-row">
+        <label>a <input id="quadA" type="number" inputmode="decimal" value="1" aria-label="Coefficient a" /></label>
+        <label>b <input id="quadB" type="number" inputmode="decimal" value="-5" aria-label="Coefficient b" /></label>
+        <label>c <input id="quadC" type="number" inputmode="decimal" value="6" aria-label="Coefficient c" /></label>
+      </div>
+      <button id="quadSolve" class="quad-solve">Solve</button>
+      <div id="quadResult" class="quad-result" aria-live="polite"></div>
+    </section>
+
     <div class="history">
       <div class="history-head">
         <span>History</span>
