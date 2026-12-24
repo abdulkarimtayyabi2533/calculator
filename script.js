@@ -342,4 +342,60 @@ document.getElementById("convUse").addEventListener("click", () => {
 });
 fillUnits();
 
+// ---------- Quadratic equation solver (Day 36) ----------
+const quadA = document.getElementById("quadA");
+const quadB = document.getElementById("quadB");
+const quadC = document.getElementById("quadC");
+const quadResult = document.getElementById("quadResult");
+
+function fmtNum(n) {
+  const rounded = Math.round(n * 1e10) / 1e10;
+  return String(Object.is(rounded, -0) ? 0 : rounded);
+}
+
+function solveQuadratic() {
+  const a = parseFloat(quadA.value);
+  const b = parseFloat(quadB.value);
+  const c = parseFloat(quadC.value);
+  if (![a, b, c].every(isFinite)) {
+    quadResult.textContent = "Please enter numbers for a, b and c.";
+    return;
+  }
+  if (a === 0) {
+    if (b === 0) {
+      quadResult.textContent = c === 0
+        ? "a = 0 and b = 0: every x is a solution."
+        : "a = 0 and b = 0: no solution.";
+    } else {
+      quadResult.textContent =
+        `a = 0, so this is linear: ${fmtNum(b)}x + ${fmtNum(c)} = 0\nx = ${fmtNum(-c / b)}`;
+    }
+    return;
+  }
+  const d = b * b - 4 * a * c;
+  const head = `Discriminant D = b² − 4ac = ${fmtNum(d)}`;
+  if (d > 0) {
+    const root = Math.sqrt(d);
+    const x1 = (-b + root) / (2 * a);
+    const x2 = (-b - root) / (2 * a);
+    quadResult.textContent = `${head}\nTwo real roots:\nx₁ = ${fmtNum(x1)}\nx₂ = ${fmtNum(x2)}`;
+  } else if (d === 0) {
+    quadResult.textContent = `${head}\nOne repeated root:\nx = ${fmtNum(-b / (2 * a))}`;
+  } else {
+    const real = -b / (2 * a);
+    const imag = Math.sqrt(-d) / (2 * Math.abs(a));
+    quadResult.textContent =
+      `${head}\nNo real roots — complex roots:\nx₁ = ${fmtNum(real)} + ${fmtNum(imag)}i\nx₂ = ${fmtNum(real)} − ${fmtNum(imag)}i`;
+  }
+}
+
+document.getElementById("quadSolve").addEventListener("click", solveQuadratic);
+[quadA, quadB, quadC].forEach((input) => {
+  input.addEventListener("input", solveQuadratic);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") solveQuadratic();
+  });
+});
+solveQuadratic();
+
 render();
