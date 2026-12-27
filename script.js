@@ -1,6 +1,7 @@
 // Scientific Calculator — recursive-descent parser, no eval().
 // Supports: + − × ÷ % ^ ! parentheses, sin cos tan (and inverses),
-// ln log √, constants π e, DEG/RAD mode, and Ans.
+// ln log √, constants π e, physics constants library, scientific
+// notation (e.g. 6.626e-34), DEG/RAD mode, and Ans.
 
 const expressionEl = document.getElementById("expression");
 const resultEl = document.getElementById("result");
@@ -19,9 +20,19 @@ function render() {
   resultEl.classList.remove("error");
 }
 
+// Format a result without losing very small/large values (e.g. Planck's
+// constant 6.626e-34 must not round down to 0).
+function formatResult(value) {
+  if (value === 0) return "0";
+  const abs = Math.abs(value);
+  if (abs >= 1e12 || abs < 1e-9) {
+    return value.toExponential(10).replace(/\.?0+e/, "e");
+  }
+  return String(Math.round(value * 1e12) / 1e12);
+}
+
 function showResult(value) {
-  const rounded = Math.round(value * 1e12) / 1e12;
-  resultEl.textContent = String(rounded);
+  resultEl.textContent = formatResult(value);
   resultEl.classList.remove("error");
 }
 
@@ -48,6 +59,14 @@ function tokenize(input) {
       let num = "";
       while (i < input.length && /[0-9.]/.test(input[i])) num += input[i++];
       if ((num.match(/\./g) || []).length > 1) throw new Error("Bad number");
+      // Scientific notation, e.g. 6.62607015e-34 (physics constants).
+      // Only consumed when digits follow the e, so "2e" still means 2 × e.
+      if ((input[i] === "e" && /[0-9]/.test(input[i + 1] || "")) ||
+          (input[i] === "e" && /[+-]/.test(input[i + 1] || "") && /[0-9]/.test(input[i + 2] || ""))) {
+        num += input[i++];
+        if (/[+-]/.test(input[i])) num += input[i++];
+        while (i < input.length && /[0-9]/.test(input[i])) num += input[i++];
+      }
       tokens.push({ type: "num", value: parseFloat(num) });
       continue;
     }
@@ -187,7 +206,7 @@ function evaluate() {
     const value = parse(jsExpr);
     addHistory(expr, value);
     lastAnswer = value;
-    expr = String(Math.round(value * 1e12) / 1e12);
+    expr = formatResult(value);
     showResult(value);
     justEvaluated = true;
   } catch {
@@ -197,12 +216,12 @@ function evaluate() {
 
 function addHistory(expression, value) {
   const li = document.createElement("li");
-  const rounded = Math.round(value * 1e12) / 1e12;
-  li.textContent = `${expression} = ${rounded}`;
+  const formatted = formatResult(value);
+  li.textContent = `${expression} = ${formatted}`;
   li.addEventListener("click", () => {
-    expr = String(rounded);
+    expr = formatted;
     render();
-    showResult(rounded);
+    showResult(value);
     justEvaluated = true;
   });
   historyList.prepend(li);
@@ -397,5 +416,62 @@ document.getElementById("quadSolve").addEventListener("click", solveQuadratic);
   });
 });
 solveQuadratic();
+
+// ---------- Physics constants library (Day 39) ----------
+// Tap a constant to insert its full-precision value into the expression.
+// If the expression already ends with a number, "×" is added automatically,
+// so "2" then g becomes "2×(9.80665)".
+const CONSTANTS = [
+  { symbol: "g", name: "Gravity", value: "9.80665", display: "9.80665 m/s²" },
+  { symbol: "c", name: "Speed of light", value: "299792458", display: "2.998×10⁸ m/s" },
+  { symbol: "h", name: "Planck constant", value: "6.62607015e-34", display: "6.626×10⁻³⁴ J·s" },
+  { symbol: "qₑ", name: "Elementary charge", value: "1.602176634e-19", display: "1.602×10⁻¹⁹ C" },
+  { symbol: "Nₐ", name: "Avogadro number", value: "6.02214076e23", display: "6.022×10²³ mol⁻¹" },
+  { symbol: "k", name: "Boltzmann constant", value: "1.380649e-23", display: "1.381×10⁻²³ J/K" },
+  { symbol: "G", name: "Gravitational constant", value: "6.67430e-11", display: "6.674×10⁻¹¹ N·m²/kg²" },
+  { symbol: "R", name: "Gas constant", value: "8.314462618", display: "8.314 J/(mol·K)" },
+  { symbol: "ε₀", name: "Vacuum permittivity", value: "8.8541878128e-12", display: "8.854×10⁻¹² F/m" },
+  { symbol: "μ₀", name: "Vacuum permeability", value: "1.25663706212e-6", display: "1.257×10⁻⁶ H/m" },
+  { symbol: "mₑ", name: "Electron mass", value: "9.1093837015e-31", display: "9.109×10⁻³¹ kg" },
+  { symbol: "mₚ", name: "Proton mass", value: "1.67262192369e-27", display: "1.673×10⁻²⁷ kg" },
+];
+
+const constantsGrid = document.getElementById("constantsGrid");
+const constantsStatus = document.getElementById("constantsStatus");
+
+function insertConstant(constant) {
+  if (justEvaluated) expr = "";
+  justEvaluated = false;
+  if (/[0-9.πe)!%]$/.test(expr)) expr += "×";
+  expr += `(${constant.value})`;
+  render();
+  constantsStatus.textContent =
+    `Inserted ${constant.symbol} (${constant.name}) = ${constant.display}`;
+}
+
+for (const constant of CONSTANTS) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "constant-btn";
+  btn.title = `Insert ${constant.name}: ${constant.display}`;
+
+  const symbol = document.createElement("span");
+  symbol.className = "constant-symbol";
+  symbol.textContent = constant.symbol;
+
+  const details = document.createElement("span");
+  details.className = "constant-details";
+  const name = document.createElement("span");
+  name.className = "constant-name";
+  name.textContent = constant.name;
+  const value = document.createElement("span");
+  value.className = "constant-value";
+  value.textContent = constant.display;
+  details.append(name, value);
+
+  btn.append(symbol, details);
+  btn.addEventListener("click", () => insertConstant(constant));
+  constantsGrid.appendChild(btn);
+}
 
 render();
