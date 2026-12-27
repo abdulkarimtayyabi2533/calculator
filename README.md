@@ -11,6 +11,7 @@ A professional scientific calculator built with HTML, CSS, and JavaScript.
 - DEG / RAD angle mode toggle
 - Unit converter: length (mm, cm, m, km, inch, ft, yard, mile), weight (g, kg, tonne, lb, oz) and temperature (°C, °F, K), with a swap button and "Use result in calculator"
 - Quadratic equation solver: enter a, b, c for ax² + bx + c = 0 to see the discriminant and both roots (real, repeated, complex, or linear when a = 0)
+- Physics constants library: tap g, c, h, elementary charge, Avogadro number, Boltzmann constant, G, R, ε₀, μ₀, electron mass or proton mass to insert its full-precision value into the expression (a `×` is added automatically after a number, e.g. `2` then g gives `2×(9.80665)`)
 - Calculation history (click a history entry to reuse its result)
 - Keyboard support (digits, operators, Enter for `=`, Backspace, Escape to clear)
 - Safe expression parser — no `eval()`
