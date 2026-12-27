@@ -352,6 +352,98 @@ body {
 
 .quad-result:empty { display: none; }
 
+/* Physics constants library (Day 39) */
+.constants {
+  margin-top: 16px;
+  border-top: 1px solid rgba(126, 34, 206, 0.4);
+  padding-top: 12px;
+}
+
+.constants-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #9333ea;
+  margin-bottom: 8px;
+}
+
+.constants-hint {
+  font-weight: 600;
+  color: #6b21a8;
+}
+
+.constants-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.constant-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  border: 1px solid rgba(147, 51, 234, 0.4);
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: rgba(250, 245, 255, 0.85);
+  color: #3b0764;
+  cursor: pointer;
+  min-width: 0;
+  transition: background 0.12s ease, transform 0.06s ease, box-shadow 0.12s ease;
+}
+
+.constant-btn:hover {
+  background: rgba(147, 51, 234, 0.18);
+  box-shadow: 0 3px 10px rgba(147, 51, 234, 0.3);
+  transform: translateY(-1px);
+}
+
+.constant-btn:active {
+  transform: scale(0.96);
+}
+
+.constant-symbol {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #7e22ce;
+  min-width: 1.6em;
+  text-align: center;
+}
+
+.constant-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.constant-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.constant-value {
+  font-size: 0.72rem;
+  color: #6b21a8;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.constants-status {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #581c87;
+  min-height: 1.2em;
+}
+
+.constants-status:empty {
+  display: none;
+}
+
 .history {
   margin-top: 16px;
   border-top: 1px solid rgba(126, 34, 206, 0.4);
