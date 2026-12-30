@@ -1,7 +1,8 @@
 // Scientific Calculator — recursive-descent parser, no eval().
 // Supports: + − × ÷ % ^ ! parentheses, sin cos tan (and inverses),
 // ln log √, constants π e, physics constants library, scientific
-// notation (e.g. 6.626e-34), DEG/RAD mode, and Ans.
+// notation (e.g. 6.626e-34), DEG/RAD mode, Ans, and a graph plotter
+// for y = f(x) (variable x + implicit multiplication, e.g. 2x, 2sin(x)).
 
 const expressionEl = document.getElementById("expression");
 const resultEl = document.getElementById("result");
@@ -72,6 +73,9 @@ function tokenize(input) {
     }
     if (ch === "π") { tokens.push({ type: "num", value: Math.PI }); i++; continue; }
     if (ch === "e") { tokens.push({ type: "num", value: Math.E }); i++; continue; }
+    // Variable for the graph plotter. Checked before function names so
+    // "x" is never swallowed into a name; no function name contains x.
+    if (ch === "x" || ch === "X") { tokens.push({ type: "var", value: "x" }); i++; continue; }
     if ("+-*/%^!()".includes(ch)) { tokens.push({ type: "op", value: ch }); i++; continue; }
     if (/[a-zA-Z⁻¹²√]/.test(ch)) {
       let name = "";
@@ -85,7 +89,9 @@ function tokenize(input) {
 }
 
 // ---------- Parser ----------
-function parse(input) {
+// xValue is only supplied by the graph plotter (one value per sample
+// point); ordinary calculations pass nothing, so a stray x errors.
+function parse(input, xValue) {
   const tokens = tokenize(input);
   let pos = 0;
 
@@ -104,14 +110,23 @@ function parse(input) {
 
   function parseTerm() {
     let value = parsePower();
-    while (peek() && peek().type === "op" && ["*", "/", "%"].includes(peek().value)) {
-      const op = next().value;
-      const rhs = parsePower();
-      if (op === "*") value *= rhs;
-      else if (op === "/") {
-        if (rhs === 0) throw new Error("Division by zero");
-        value /= rhs;
-      } else value %= rhs;
+    while (peek()) {
+      const token = peek();
+      if (token.type === "op" && ["*", "/", "%"].includes(token.value)) {
+        const op = next().value;
+        const rhs = parsePower();
+        if (op === "*") value *= rhs;
+        else if (op === "/") {
+          if (rhs === 0) throw new Error("Division by zero");
+          value /= rhs;
+        } else value %= rhs;
+      } else if (
+        // Implicit multiplication: 2x, 2(x+1), x(x-1), 2sin(x), 2π.
+        token.type === "num" || token.type === "var" || token.type === "fn" ||
+        (token.type === "op" && token.value === "(")
+      ) {
+        value *= parsePower();
+      } else break;
     }
     return value;
   }
@@ -166,6 +181,10 @@ function parse(input) {
     const token = next();
     if (!token) throw new Error("Unexpected end");
     if (token.type === "num") return token.value;
+    if (token.type === "var") {
+      if (typeof xValue !== "number") throw new Error("x has no value here");
+      return xValue;
+    }
     if (token.type === "op" && token.value === "(") {
       const value = parseExpr();
       const closing = next();
@@ -260,6 +279,8 @@ document.getElementById("clearHistory").addEventListener("click", () => {
 angleBtn.addEventListener("click", () => {
   useDegrees = !useDegrees;
   angleBtn.textContent = useDegrees ? "DEG" : "RAD";
+  updateGraphMode();
+  plotGraph();
 });
 
 document.addEventListener("keydown", (e) => {
@@ -473,5 +494,172 @@ for (const constant of CONSTANTS) {
   btn.addEventListener("click", () => insertConstant(constant));
   constantsGrid.appendChild(btn);
 }
+
+// ---------- Graph plotter (Day 42) ----------
+// Plots y = f(x) for x in [-10, 10] on a canvas. Each sample point is
+// evaluated on its own: points where f is undefined (1/x at 0, log(x)
+// for x <= 0, tan asymptotes, ...) break the drawn path instead of
+// aborting the graph or connecting across the gap.
+const graphInput = document.getElementById("graphInput");
+const graphCanvas = document.getElementById("graphCanvas");
+const graphStatus = document.getElementById("graphStatus");
+const graphMode = document.getElementById("graphMode");
+const GRAPH_X_MIN = -10;
+const GRAPH_X_MAX = 10;
+
+function updateGraphMode() {
+  graphMode.textContent = useDegrees
+    ? "DEG mode — switch to RAD for trig graphs"
+    : "RAD mode";
+}
+
+function niceStep(span) {
+  const steps = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+  for (const step of steps) if (span / step <= 8) return step;
+  return Math.pow(10, Math.ceil(Math.log10(span / 8)));
+}
+
+function fmtTick(value) {
+  const rounded = Math.round(value * 100) / 100;
+  return String(Object.is(rounded, -0) ? 0 : rounded);
+}
+
+function plotGraph() {
+  const raw = graphInput.value.trim();
+  const ctx = graphCanvas.getContext("2d");
+
+  // Size the canvas to its CSS box, scaled by devicePixelRatio so the
+  // graph stays crisp on phones and fits the card width.
+  const cssWidth = graphCanvas.clientWidth || 320;
+  const cssHeight = 240;
+  const dpr = window.devicePixelRatio || 1;
+  graphCanvas.width = Math.round(cssWidth * dpr);
+  graphCanvas.height = Math.round(cssHeight * dpr);
+  graphCanvas.style.height = cssHeight + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssWidth, cssHeight);
+
+  if (!raw) {
+    graphStatus.textContent = "Type a function of x, e.g. x^2, sin(x) or 1/x.";
+    return;
+  }
+  const jsExpr = [...raw].map((c) => DISPLAY_MAP[c] || c).join("");
+
+  // Sample point by point; undefined points become gaps (null).
+  const samples = 800;
+  const points = [];
+  const finiteYs = [];
+  for (let s = 0; s <= samples; s++) {
+    const x = GRAPH_X_MIN + ((GRAPH_X_MAX - GRAPH_X_MIN) * s) / samples;
+    let y = null;
+    try {
+      const value = parse(jsExpr, x);
+      if (isFinite(value)) y = value;
+    } catch {
+      y = null;
+    }
+    points.push({ x, y });
+    if (y !== null) finiteYs.push(y);
+  }
+
+  if (finiteYs.length === 0) {
+    graphStatus.textContent =
+      "Could not plot that — check the expression (use x, e.g. x^2 or sin(x)).";
+    return;
+  }
+
+  // Robust y-range from percentiles, so x^2, 1/x and tan(x) do not
+  // squash the interesting part of the graph flat.
+  const sorted = [...finiteYs].sort((a, b) => a - b);
+  const pct = (p) => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
+  let yMin = pct(0.02);
+  let yMax = pct(0.98);
+  if (yMax - yMin < 1e-9) {
+    const pad = Math.max(1, Math.abs(yMax) * 0.1);
+    yMin -= pad;
+    yMax += pad;
+  } else {
+    const pad = (yMax - yMin) * 0.1;
+    yMin -= pad;
+    yMax += pad;
+  }
+  if (yMin > 0 && yMin < yMax - yMin) yMin = 0;
+  if (yMax < 0 && -yMax < yMax - yMin) yMax = 0;
+
+  const padL = 34, padR = 8, padT = 8, padB = 20;
+  const plotW = cssWidth - padL - padR;
+  const plotH = cssHeight - padT - padB;
+  const toPxX = (x) => padL + ((x - GRAPH_X_MIN) / (GRAPH_X_MAX - GRAPH_X_MIN)) * plotW;
+  const toPxY = (y) => padT + ((yMax - y) / (yMax - yMin)) * plotH;
+
+  // Grid + tick labels.
+  ctx.font = "10px system-ui, sans-serif";
+  ctx.lineWidth = 1;
+  for (let gx = GRAPH_X_MIN; gx <= GRAPH_X_MAX; gx += 2) {
+    const px = toPxX(gx);
+    ctx.strokeStyle = gx === 0 ? "rgba(88, 28, 135, 0.65)" : "rgba(147, 51, 234, 0.18)";
+    ctx.beginPath();
+    ctx.moveTo(px, padT);
+    ctx.lineTo(px, padT + plotH);
+    ctx.stroke();
+    ctx.fillStyle = "#6b21a8";
+    ctx.textAlign = "center";
+    ctx.fillText(String(gx), px, cssHeight - 6);
+  }
+  const yStep = niceStep(yMax - yMin);
+  for (let gy = Math.ceil(yMin / yStep) * yStep; gy <= yMax; gy += yStep) {
+    const py = toPxY(gy);
+    ctx.strokeStyle = Math.abs(gy) < 1e-9
+      ? "rgba(88, 28, 135, 0.65)" : "rgba(147, 51, 234, 0.18)";
+    ctx.beginPath();
+    ctx.moveTo(padL, py);
+    ctx.lineTo(padL + plotW, py);
+    ctx.stroke();
+    ctx.fillStyle = "#6b21a8";
+    ctx.textAlign = "right";
+    ctx.fillText(fmtTick(gy), padL - 4, py + 3);
+  }
+
+  // The curve itself, breaking at gaps, out-of-range points and
+  // asymptote jumps so separate branches stay separate.
+  ctx.strokeStyle = "#7e22ce";
+  ctx.lineWidth = 2.2;
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  let drawing = false;
+  let prevY = null;
+  for (const point of points) {
+    if (point.y === null || point.y < yMin || point.y > yMax ||
+        (drawing && prevY !== null && Math.abs(point.y - prevY) > (yMax - yMin) * 1.5)) {
+      drawing = false;
+      prevY = null;
+      continue;
+    }
+    const px = toPxX(point.x);
+    const py = toPxY(point.y);
+    if (!drawing) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+    drawing = true;
+    prevY = point.y;
+  }
+  ctx.stroke();
+
+  graphStatus.textContent =
+    `y = ${raw}  ·  x from ${GRAPH_X_MIN} to ${GRAPH_X_MAX}  ·  ${useDegrees ? "DEG" : "RAD"} mode`;
+}
+
+document.getElementById("graphPlot").addEventListener("click", plotGraph);
+graphInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") plotGraph();
+});
+document.querySelectorAll("[data-graph-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    graphInput.value = btn.dataset.graphPreset;
+    plotGraph();
+  });
+});
+window.addEventListener("resize", plotGraph);
+updateGraphMode();
+plotGraph();
 
 render();
