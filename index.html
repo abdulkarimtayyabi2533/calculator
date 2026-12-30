@@ -117,6 +117,26 @@
       <div id="constantsStatus" class="constants-status" aria-live="polite"></div>
     </section>
 
+    <section class="graph" aria-label="Graph plotter">
+      <div class="graph-head">
+        <span>Graph Plotter</span>
+        <span id="graphMode" class="graph-mode"></span>
+      </div>
+      <div class="graph-row">
+        <label class="graph-label" for="graphInput">y =</label>
+        <input id="graphInput" type="text" value="x^2" autocomplete="off"
+               spellcheck="false" aria-label="Function of x to plot" />
+        <button id="graphPlot" class="graph-plot-btn">Plot</button>
+      </div>
+      <div class="graph-presets">
+        <button type="button" data-graph-preset="x^2">x²</button>
+        <button type="button" data-graph-preset="sin(x)">sin(x)</button>
+        <button type="button" data-graph-preset="1/x">1/x</button>
+      </div>
+      <canvas id="graphCanvas" class="graph-canvas" aria-label="Graph of the function"></canvas>
+      <div id="graphStatus" class="graph-status" aria-live="polite"></div>
+    </section>
+
     <div class="history">
       <div class="history-head">
         <span>History</span>
