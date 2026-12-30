@@ -444,6 +444,109 @@ body {
   display: none;
 }
 
+/* Graph plotter (Day 42) */
+.graph {
+  margin-top: 16px;
+  border-top: 1px solid rgba(126, 34, 206, 0.4);
+  padding-top: 12px;
+}
+
+.graph-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #9333ea;
+  margin-bottom: 8px;
+}
+
+.graph-mode {
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #6b21a8;
+  text-align: right;
+}
+
+.graph-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: stretch;
+  margin-bottom: 8px;
+}
+
+.graph-label {
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  color: #6b21a8;
+}
+
+.graph-row input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(147, 51, 234, 0.55);
+  background: rgba(250, 245, 255, 0.9);
+  color: #3b0764;
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.graph-plot-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(90deg, #7e22ce, #6b21a8);
+  color: #fef3c7;
+  transition: filter 0.12s ease, transform 0.06s ease;
+}
+
+.graph-plot-btn:hover { filter: brightness(1.08); }
+.graph-plot-btn:active { transform: scale(0.96); }
+
+.graph-presets {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.graph-presets button {
+  border: 1px solid rgba(147, 51, 234, 0.4);
+  border-radius: 999px;
+  padding: 5px 14px;
+  background: rgba(147, 51, 234, 0.14);
+  color: #6b21a8;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.06s ease;
+}
+
+.graph-presets button:hover { background: rgba(147, 51, 234, 0.28); }
+.graph-presets button:active { transform: scale(0.96); }
+
+.graph-canvas {
+  display: block;
+  width: 100%;
+  background: linear-gradient(160deg, #faf5ff, #fef3c7);
+  border: 1px solid rgba(147, 51, 234, 0.55);
+  border-radius: 12px;
+}
+
+.graph-status {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #581c87;
+  min-height: 1.2em;
+  overflow-wrap: anywhere;
+}
+
 .history {
   margin-top: 16px;
   border-top: 1px solid rgba(126, 34, 206, 0.4);
