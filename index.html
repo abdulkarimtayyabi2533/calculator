@@ -137,6 +137,18 @@
       <div id="graphStatus" class="graph-status" aria-live="polite"></div>
     </section>
 
+    <section class="statistics" aria-label="Statistics">
+      <div class="statistics-head">
+        <span>Statistics</span>
+        <span class="statistics-hint">mean · median · mode · σ</span>
+      </div>
+      <input id="statsInput" type="text" value="2, 4, 4, 4, 5, 5, 7, 9"
+             autocomplete="off" spellcheck="false" inputmode="decimal"
+             placeholder="e.g. 2, 4, 4, 4, 5, 5, 7, 9"
+             aria-label="List of numbers separated by commas or spaces" />
+      <div id="statsResult" class="stats-result" aria-live="polite"></div>
+    </section>
+
     <div class="history">
       <div class="history-head">
         <span>History</span>
