@@ -1,8 +1,9 @@
 // Scientific Calculator — recursive-descent parser, no eval().
 // Supports: + − × ÷ % ^ ! parentheses, sin cos tan (and inverses),
 // ln log √, constants π e, physics constants library, scientific
-// notation (e.g. 6.626e-34), DEG/RAD mode, Ans, and a graph plotter
-// for y = f(x) (variable x + implicit multiplication, e.g. 2x, 2sin(x)).
+// notation (e.g. 6.626e-34), DEG/RAD mode, Ans, a graph plotter
+// for y = f(x) (variable x + implicit multiplication, e.g. 2x, 2sin(x)),
+// and a statistics mode (mean/median/mode, population σ and sample s).
 
 const expressionEl = document.getElementById("expression");
 const resultEl = document.getElementById("result");
@@ -661,5 +662,80 @@ document.querySelectorAll("[data-graph-preset]").forEach((btn) => {
 window.addEventListener("resize", plotGraph);
 updateGraphMode();
 plotGraph();
+
+// ---------- Statistics (Day 45) ----------
+// Type a list of numbers separated by commas and/or spaces; results
+// update live. Both standard deviations are shown, clearly labelled:
+// population σ (divide by n) and sample s (divide by n − 1, the one
+// lab readings usually need).
+const statsInput = document.getElementById("statsInput");
+const statsResult = document.getElementById("statsResult");
+const STATS_NUMBER = /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/;
+
+function updateStatistics() {
+  // Empty tokens (trailing comma, double spaces) are ignored so they
+  // never become 0; anything else must be a strict number, so "5a"
+  // is reported instead of being silently read as 5.
+  const tokens = statsInput.value.split(/[\s,]+/).filter((t) => t !== "");
+  if (tokens.length === 0) {
+    statsResult.textContent =
+      "Enter numbers separated by commas or spaces, e.g. 2, 4, 4, 4, 5, 5, 7, 9.";
+    return;
+  }
+  const values = [];
+  for (const token of tokens) {
+    const normalized = token.replace(/−/g, "-");
+    const value = STATS_NUMBER.test(normalized) ? Number(normalized) : NaN;
+    if (!isFinite(value)) {
+      statsResult.textContent = `"${token}" is not a number — please fix it.`;
+      return;
+    }
+    values.push(value);
+  }
+
+  const n = values.length;
+  const sum = values.reduce((total, v) => total + v, 0);
+  const mean = sum / n;
+  // Median from a sorted copy, so the entered order is untouched.
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(n / 2);
+  const median = n % 2 === 1 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+  const min = sorted[0];
+  const max = sorted[n - 1];
+
+  const frequencies = new Map();
+  for (const v of values) frequencies.set(v, (frequencies.get(v) || 0) + 1);
+  const maxFrequency = Math.max(...frequencies.values());
+  const modes = [...frequencies.entries()]
+    .filter(([, count]) => count === maxFrequency)
+    .map(([v]) => v)
+    .sort((a, b) => a - b);
+  const modeText = maxFrequency === 1 && n > 1
+    ? "— (no value repeats)"
+    : modes.map(formatResult).join(", ");
+
+  const squaredDeviations = values.reduce((total, v) => total + (v - mean) ** 2, 0);
+  const populationSd = Math.sqrt(squaredDeviations / n);
+  // Sample s divides by n − 1, so it is undefined for a single value.
+  const sampleSdText = n > 1 ? formatResult(Math.sqrt(squaredDeviations / (n - 1))) : "—";
+
+  if (![sum, mean, median, populationSd].every(isFinite)) {
+    statsResult.textContent = "Those numbers are too large to summarise.";
+    return;
+  }
+
+  statsResult.textContent =
+    `Count (n) = ${n}\n` +
+    `Sum = ${formatResult(sum)}\n` +
+    `Mean = ${formatResult(mean)}\n` +
+    `Median = ${formatResult(median)}\n` +
+    `Mode = ${modeText}\n` +
+    `Min = ${formatResult(min)} · Max = ${formatResult(max)} · Range = ${formatResult(max - min)}\n` +
+    `Population σ = ${formatResult(populationSd)}\n` +
+    `Sample s = ${sampleSdText}`;
+}
+
+statsInput.addEventListener("input", updateStatistics);
+updateStatistics();
 
 render();
